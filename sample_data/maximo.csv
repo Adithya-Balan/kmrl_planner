@@ -1,0 +1,26 @@
+train_id,job_id,job_open,priority,description
+KMRL001,JOB_001,0,MEDIUM,Routine brake inspection
+KMRL002,JOB_002,1,HIGH,AC system malfunction
+KMRL003,JOB_003,0,LOW,Seat cleaning
+KMRL004,JOB_004,0,MEDIUM,Door mechanism check
+KMRL005,JOB_005,1,CRITICAL,Brake pad replacement
+KMRL006,JOB_006,0,MEDIUM,Window cleaning
+KMRL007,JOB_007,0,LOW,Interior lighting check
+KMRL008,JOB_008,0,MEDIUM,Pantograph inspection
+KMRL009,JOB_009,1,HIGH,Traction motor issue
+KMRL010,JOB_010,0,MEDIUM,Bogie maintenance
+KMRL011,JOB_011,0,LOW,Public announcement system
+KMRL012,JOB_012,0,MEDIUM,Emergency brake test
+KMRL013,JOB_013,0,LOW,Display screen check
+KMRL014,JOB_014,1,MEDIUM,Coupler maintenance
+KMRL015,JOB_015,0,MEDIUM,Safety equipment check
+KMRL016,JOB_016,0,LOW,Seat belt inspection
+KMRL017,JOB_017,0,MEDIUM,Fire extinguisher check
+KMRL018,JOB_018,0,HIGH,Signal system test
+KMRL019,JOB_019,0,MEDIUM,Battery maintenance
+KMRL020,JOB_020,1,LOW,Exterior cleaning
+KMRL021,JOB_021,0,MEDIUM,Wheel inspection
+KMRL022,JOB_022,0,LOW,Floor maintenance
+KMRL023,JOB_023,0,MEDIUM,HVAC filter change
+KMRL024,JOB_024,0,HIGH,Communication system test
+KMRL025,JOB_025,0,MEDIUM,General maintenance

@@ -1,0 +1,26 @@
+train_id,bay_number,distance_m,notes
+KMRL001,1,50.0,Near main exit
+KMRL002,2,120.5,Middle section
+KMRL003,3,180.2,Far section
+KMRL004,4,85.7,Middle section
+KMRL005,5,220.8,Far section
+KMRL006,6,95.3,Middle section
+KMRL007,7,45.1,Near main exit
+KMRL008,8,165.4,Far section
+KMRL009,9,110.6,Middle section
+KMRL010,10,75.2,Near main exit
+KMRL011,11,200.9,Far section
+KMRL012,12,135.5,Middle section
+KMRL013,13,65.8,Near main exit
+KMRL014,14,190.3,Far section
+KMRL015,15,125.7,Middle section
+KMRL016,16,80.4,Near main exit
+KMRL017,17,210.1,Far section
+KMRL018,18,145.9,Middle section
+KMRL019,19,70.6,Near main exit
+KMRL020,20,185.2,Far section
+KMRL021,21,115.8,Middle section
+KMRL022,22,55.3,Near main exit
+KMRL023,23,195.7,Far section
+KMRL024,24,140.4,Middle section
+KMRL025,25,90.1,Middle section

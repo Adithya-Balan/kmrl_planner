@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMRL Train Induction Planner</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .upload-card {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .upload-card:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .upload-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .upload-card input[type="file"] {
+            margin: 1rem 0;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-large {
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+            margin: 1rem 0;
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .train-card {
+            border-left: 4px solid #667eea;
+            background: white;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .train-card.selected {
+            border-left-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .train-card.conflict {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .train-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .train-id {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status-selected {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-eligible {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .status-conflict {
+            background: #dc3545;
+            color: white;
+        }
+
+        .train-details {
+            color: #666;
+            margin: 0.5rem 0;
+        }
+
+        .explanation {
+            font-style: italic;
+            color: #555;
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+        }
+
+        .conflicts-list {
+            background: #fff5f5;
+            border: 1px solid #f5c6c6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .conflict-item {
+            background: white;
+            margin: 0.5rem 0;
+            padding: 1rem;
+            border-left: 4px solid #dc3545;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚊 KMRL Train Induction Planner</h1>
+        <p>AI-Driven Decision Support System for Train Scheduling & Maintenance Planning</p>
+    </div>
+
+    <div class="container">
+        <!-- Data Ingestion Section -->
+        <div class="section">
+            <h2>📁 Data Ingestion</h2>
+            <p>Upload CSV files for each of the 6 data sources to feed the AI planning system:</p>
+            
+            <div class="upload-grid">
+                <div class="upload-card">
+                    <h3>🔧 Maximo Job Cards</h3>
+                    <p>Work orders and maintenance status</p>
+                    <input type="file" id="maximo-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('maximo')">Upload Maximo Data</button>
+                    <div id="maximo-status"></div>
+                </div>
+
+                <div class="upload-card">
+                    <h3>✅ Fitness Certificates</h3>
+                    <p>Rolling stock, signalling, telecom clearances</p>
+                    <input type="file" id="fitness-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('fitness')">Upload Fitness Data</button>
+                    <div id="fitness-status"></div>
+                </div>
+
+                <div class="upload-card">
+                    <h3>🎨 Branding Contracts</h3>
+                    <p>Advertising exposure requirements</p>
+                    <input type="file" id="branding-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('branding')">Upload Branding Data</button>
+                    <div id="branding-status"></div>
+                </div>
+
+                <div class="upload-card">
+                    <h3>📊 Mileage Records</h3>
+                    <p>Daily kilometer tracking for wear balancing</p>
+                    <input type="file" id="mileage-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('mileage')">Upload Mileage Data</button>
+                    <div id="mileage-status"></div>
+                </div>
+
+                <div class="upload-card">
+                    <h3>🧽 Cleaning Slots</h3>
+                    <p>Available cleaning bays and schedules</p>
+                    <input type="file" id="cleaning-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('cleaning')">Upload Cleaning Data</button>
+                    <div id="cleaning-status"></div>
+                </div>
+
+                <div class="upload-card">
+                    <h3>🏢 Stabling Positions</h3>
+                    <p>Bay positions and distances</p>
+                    <input type="file" id="stabling-file" accept=".csv">
+                    <button class="btn" onclick="uploadFile('stabling')">Upload Stabling Data</button>
+                    <div id="stabling-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Analysis Section -->
+        <div class="section">
+            <h2>🤖 AI Analysis & Optimization</h2>
+            <p>Run the AI-powered analysis to generate optimal train induction recommendations:</p>
+            
+            <div style="text-align: center; margin: 2rem 0;">
+                <label for="numTrains" style="font-size: 1.1rem; margin-right: 1rem;">Number of trains to select:</label>
+                <input type="number" id="numTrains" value="8" min="1" max="25" style="padding: 0.5rem; font-size: 1rem; border: 1px solid #ddd; border-radius: 4px; margin-right: 1rem;">
+                <button class="btn btn-large" onclick="runPipeline()">🚀 Run AI Analysis</button>
+            </div>
+
+            <div id="pipeline-loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI is analyzing data and optimizing train selection...</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="section results-container">
+            <h2>📊 Analysis Results</h2>
+            
+            <div id="stats-container" class="stats-grid">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <div id="conflicts-container">
+                <!-- Conflicts will be populated by JavaScript -->
+            </div>
+
+            <div id="ranked-trains">
+                <!-- Ranked train list will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedSources = new Set();
+
+        async function uploadFile(source) {
+            const fileInput = document.getElementById(`${source}-file`);
+            const statusDiv = document.getElementById(`${source}-status`);
+            
+            if (!fileInput.files[0]) {
+                statusDiv.innerHTML = '<div class="error">Please select a file first</div>';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            statusDiv.innerHTML = '<div class="loading">Uploading...</div>';
+
+            try {
+                const response = await fetch(`/api/ingest/${source}/`, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    statusDiv.innerHTML = `<div class="success">✅ Uploaded ${result.rows_processed} rows successfully</div>`;
+                    uploadedSources.add(source);
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ Error: ${result.error}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="error">❌ Upload failed: ${error.message}</div>`;
+            }
+        }
+
+        async function runPipeline() {
+            const numTrains = document.getElementById('numTrains').value;
+            const loadingDiv = document.getElementById('pipeline-loading');
+            const resultsSection = document.getElementById('results-section');
+
+            loadingDiv.style.display = 'block';
+            resultsSection.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/run_pipeline/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ num_to_select: parseInt(numTrains) })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayResults(result);
+                    resultsSection.style.display = 'block';
+                } else {
+                    alert(`Pipeline failed: ${result.error}`);
+                }
+            } catch (error) {
+                alert(`Pipeline failed: ${error.message}`);
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+
+        function displayResults(result) {
+            // Display stats
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${result.num_trains_total}</div>
+                    <div class="stat-label">Total Trains</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${result.num_candidates}</div>
+                    <div class="stat-label">Eligible Candidates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${result.num_selected}</div>
+                    <div class="stat-label">Selected for Service</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${result.conflicts ? result.conflicts.length : 0}</div>
+                    <div class="stat-label">Conflicts Found</div>
+                </div>
+            `;
+
+            // Display conflicts
+            const conflictsContainer = document.getElementById('conflicts-container');
+            if (result.conflicts && result.conflicts.length > 0) {
+                conflictsContainer.innerHTML = `
+                    <h3>⚠️ Conflicts Detected</h3>
+                    <div class="conflicts-list">
+                        ${result.conflicts.map(conflict => `
+                            <div class="conflict-item">
+                                <strong>Train ${conflict.train_id}</strong>: ${conflict.msg}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                conflictsContainer.innerHTML = '<h3 style="color: green;">✅ No conflicts detected</h3>';
+            }
+
+            // Display ranked trains
+            const rankedTrains = document.getElementById('ranked-trains');
+            rankedTrains.innerHTML = `
+                <h3>🏆 Ranked Train List</h3>
+                ${result.ranked.map((train, index) => {
+                    let statusClass = 'status-eligible';
+                    let statusText = 'Eligible';
+                    let cardClass = 'train-card';
+
+                    if (train.selected) {
+                        statusClass = 'status-selected';
+                        statusText = '✅ SELECTED';
+                        cardClass += ' selected';
+                    } else if (train.base_score < 0) {
+                        statusClass = 'status-conflict';
+                        statusText = '❌ CONFLICT';
+                        cardClass += ' conflict';
+                    }
+
+                    return `
+                        <div class="${cardClass}">
+                            <div class="train-header">
+                                <div class="train-id">#${index + 1} Train ${train.train_id}</div>
+                                <div class="status-badge ${statusClass}">${statusText}</div>
+                            </div>
+                            <div class="train-details">
+                                <strong>Score:</strong> ${train.base_score ? train.base_score.toFixed(1) : 'N/A'} | 
+                                <strong>Risk:</strong> ${train.risk_prob ? (train.risk_prob * 100).toFixed(1) + '%' : 'N/A'}
+                            </div>
+                            <div class="explanation">${train.explanation || 'No explanation available'}</div>
+                        </div>
+                    `;
+                }).join('')}
+            `;
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
