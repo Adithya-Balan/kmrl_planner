@@ -186,6 +186,12 @@ def run_full_pipeline(num_to_select=8, use_shap=False):
 
     ranked = selected_rows + remaining + excluded
 
+    # Get feature importance for detailed reasoning
+    feature_importance = get_feature_importance(MODEL)
+    
+    # Generate detailed AI reasoning for each train
+    detailed_reasoning = generate_detailed_ai_reasoning(df, selected_set, feature_importance)
+    
     # Generate comprehensive report
     feature_importance = get_feature_importance(MODEL)
     
@@ -196,6 +202,7 @@ def run_full_pipeline(num_to_select=8, use_shap=False):
         "num_selected": len(selected_rows),
         "conflicts": conflicts,
         "ranked": ranked,
+        "detailed_reasoning": detailed_reasoning,
         "ai_insights": {
             "avg_risk_score": float(np.mean(risk_probs)),
             "high_risk_trains": int(np.sum(risk_probs > 0.7)),
@@ -223,3 +230,138 @@ def run_full_pipeline(num_to_select=8, use_shap=False):
     )
     
     return report
+
+
+def generate_detailed_ai_reasoning(df, selected_set, feature_importance):
+    """
+    Generate comprehensive AI reasoning for each train's selection or exclusion
+    """
+    reasoning = {}
+    
+    for _, row in df.iterrows():
+        train_id = row['train_id']
+        is_selected = train_id in selected_set
+        is_eligible = row['eligible']
+        
+        # Base assessment
+        reasoning_parts = []
+        
+        # 1. Eligibility Analysis
+        if not is_eligible:
+            exclusion_reasons = []
+            if row.get('job_open', False):
+                exclusion_reasons.append("active maintenance job cards")
+            if not row.get('fitness_ok', True):
+                exclusion_reasons.append("expired/missing fitness certificate")
+            if not row.get('cleaning_avail', True):
+                exclusion_reasons.append("no cleaning slot available")
+            if not row.get('stabling_avail', True):
+                exclusion_reasons.append("no stabling position available")
+            
+            reasoning_parts.append(f"❌ EXCLUDED: Safety requirements not met - {', '.join(exclusion_reasons)}")
+        else:
+            reasoning_parts.append("✅ ELIGIBLE: All safety and operational requirements satisfied")
+        
+        # 2. AI Risk Assessment
+        risk_prob = row.get('risk_prob', 0.5)
+        risk_category = "LOW" if risk_prob < 0.3 else "MEDIUM" if risk_prob < 0.7 else "HIGH"
+        risk_confidence = "High" if abs(risk_prob - 0.5) > 0.2 else "Medium"
+        
+        reasoning_parts.append(f"🤖 AI RISK: {risk_category} ({risk_prob:.1%}) - {risk_confidence} confidence")
+        
+        # Risk factor breakdown
+        risk_factors = []
+        if row.get('mileage', 0) > 180:
+            risk_factors.append("high mileage usage")
+        elif row.get('mileage', 0) < 100:
+            risk_factors.append("underutilized asset")
+        
+        if row.get('branding_need', 0) > 40:
+            risk_factors.append("urgent branding requirement")
+        
+        if risk_factors:
+            reasoning_parts.append(f"   Risk factors: {', '.join(risk_factors)}")
+        
+        # 3. Business Priority Analysis
+        base_score = row.get('base_score', 0)
+        score_breakdown = []
+        
+        # Mileage scoring explanation
+        mileage = row.get('mileage', 0)
+        if mileage > 160:
+            score_breakdown.append(f"mileage penalty (-{(mileage-160)*0.5:.1f})")
+        elif mileage < 120:
+            score_breakdown.append(f"mileage bonus (+{(120-mileage)*0.3:.1f})")
+        
+        # Branding urgency
+        branding_need = row.get('branding_need', 0)
+        if branding_need > 40:
+            score_breakdown.append(f"branding urgency (+20.0)")
+        elif branding_need > 20:
+            score_breakdown.append(f"branding moderate (+10.0)")
+        
+        # Stabling efficiency
+        stabling_dist = row.get('stabling_distance', 0)
+        if stabling_dist < 2:
+            score_breakdown.append(f"stabling efficiency (+{5-stabling_dist:.1f})")
+        
+        reasoning_parts.append(f"📊 BUSINESS SCORE: {base_score:.1f} ({', '.join(score_breakdown) if score_breakdown else 'base scoring'})")
+        
+        # 4. AI Feature Importance Context
+        top_features = sorted(feature_importance.items(), key=lambda x: x[1], reverse=True)[:3]
+        feature_context = f"Key AI factors: {', '.join([f'{feat}({imp:.1%})' for feat, imp in top_features])}"
+        reasoning_parts.append(f"🧠 AI ANALYSIS: {feature_context}")
+        
+        # 5. Final Decision Reasoning
+        if not is_eligible:
+            decision_reason = "Excluded due to safety/operational constraints - AI recommendation overridden by business rules"
+        elif is_selected:
+            decision_reason = f"SELECTED: Optimal balance of low risk ({risk_prob:.1%}), high business value ({base_score:.1f}), and operational efficiency"
+        else:
+            if len([t for t in selected_set]) >= 8:  # Assuming max selection
+                decision_reason = f"Not selected: While eligible (score: {base_score:.1f}), other trains ranked higher in multi-objective optimization"
+            else:
+                decision_reason = f"Not selected: Risk-reward ratio ({risk_prob:.1%} risk, {base_score:.1f} score) below selection threshold"
+        
+        reasoning_parts.append(f"🎯 DECISION: {decision_reason}")
+        
+        # 6. Confidence and Recommendations
+        confidence_factors = []
+        if risk_confidence == "High":
+            confidence_factors.append("high AI model confidence")
+        if base_score > 100:
+            confidence_factors.append("strong business case")
+        if is_eligible:
+            confidence_factors.append("operational readiness confirmed")
+        
+        confidence_level = "High" if len(confidence_factors) >= 2 else "Medium" if len(confidence_factors) == 1 else "Low"
+        reasoning_parts.append(f"🎲 CONFIDENCE: {confidence_level} ({', '.join(confidence_factors)})")
+        
+        # 7. Strategic Recommendations
+        recommendations = []
+        if not is_eligible and row.get('job_open', False):
+            recommendations.append("Complete pending maintenance before consideration")
+        if risk_prob > 0.7:
+            recommendations.append("Schedule additional safety inspection")
+        if branding_need > 40:
+            recommendations.append("Prioritize for branding contract fulfillment")
+        if mileage < 100:
+            recommendations.append("Consider for increased utilization")
+        
+        if recommendations:
+            reasoning_parts.append(f"💡 RECOMMENDATIONS: {'; '.join(recommendations)}")
+        
+        reasoning[train_id] = {
+            "summary": decision_reason,
+            "detailed_analysis": reasoning_parts,
+            "metrics": {
+                "risk_probability": risk_prob,
+                "business_score": base_score,
+                "confidence_level": confidence_level,
+                "is_eligible": is_eligible,
+                "is_selected": is_selected
+            }
+        }
+    
+    return reasoning
+
