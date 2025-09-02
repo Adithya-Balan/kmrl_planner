@@ -446,6 +446,144 @@
                 </div>
             </div>
         </div>
+
+        <!-- AI What-If Analysis & Simulation Section -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-card border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 px-6 py-5 border-b border-purple-200 dark:border-purple-800">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white">AI What-If Analysis</h2>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Scenario testing and predictive analysis for optimal planning</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm">
+                        <div class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+                        <span class="text-gray-500 dark:text-gray-400 font-medium">AI Powered</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Quick Insights Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border border-blue-200 dark:border-blue-700 rounded-xl p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 bg-blue-100 dark:bg-blue-800 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Current Status</h3>
+                        </div>
+                        <div id="ai-insights-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                            Loading AI insights...
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-700 rounded-xl p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 bg-green-100 dark:bg-green-800 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Recommendations</h3>
+                        </div>
+                        <div id="ai-recommendations-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                            Analyzing optimization opportunities...
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-700 rounded-xl p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 bg-amber-100 dark:bg-amber-800 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Risk Assessment</h3>
+                        </div>
+                        <div id="risk-assessment-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                            Evaluating operational risks...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenario Templates -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Scenario Templates</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="scenario-templates">
+                        <!-- Templates will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Custom Scenario Builder -->
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Create Custom Scenario</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Scenario Name</label>
+                            <input type="text" id="scenario-name" 
+                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500" 
+                                   placeholder="Enter scenario name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Number of Trains</label>
+                            <select id="scenario-trains" 
+                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                <option value="6">6 trains</option>
+                                <option value="7">7 trains</option>
+                                <option value="8" selected>8 trains</option>
+                                <option value="9">9 trains</option>
+                                <option value="10">10 trains</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Scenario Type</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
+                                    data-type="maintenance">Emergency Maintenance</button>
+                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
+                                    data-type="optimization">Peak Hour Optimization</button>
+                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
+                                    data-type="branding">Branding Campaign</button>
+                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
+                                    data-type="custom">Custom</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex space-x-3">
+                        <button onclick="createCustomScenario()" 
+                                class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 4V1L8 5L12 9V6C15.31 6 18 8.69 18 12C18 15.31 15.31 18 12 18C8.69 18 6 15.31 6 12H4C4 16.42 7.58 20 12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4Z"/>
+                            </svg>
+                            <span>Create & Analyze</span>
+                        </button>
+                        <button onclick="runSensitivityAnalysis()" 
+                                class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                            </svg>
+                            <span>Sensitivity Analysis</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analysis Results -->
+                <div id="whatif-results" class="hidden">
+                    <!-- Results will be populated dynamically -->
+                </div>
+            </div>
+        </div>
     </main>
 
     <script>
@@ -904,6 +1042,632 @@
                 }
             }
             return cookieValue;
+        }
+
+        // ==================== WHAT-IF ANALYSIS FUNCTIONS ====================
+
+        let currentScenarioId = null;
+        let selectedScenarioType = null;
+
+        // Initialize What-If Analysis on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadScenarioTemplates();
+            loadAIInsights();
+            setupScenarioTypeButtons();
+        });
+
+        async function loadScenarioTemplates() {
+            try {
+                const response = await fetch('/api/whatif/templates/');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayScenarioTemplates(data.templates);
+                }
+            } catch (error) {
+                console.error('Failed to load scenario templates:', error);
+            }
+        }
+
+        function displayScenarioTemplates(templates) {
+            const container = document.getElementById('scenario-templates');
+            container.innerHTML = Object.entries(templates).map(([key, template]) => `
+                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl p-4 hover:shadow-md transition-all duration-200 cursor-pointer"
+                     onclick="runTemplateScenario('${key}', '${template.name}')">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 ${getCategoryColor(template.category)} rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                ${getCategoryIcon(template.category)}
+                            </svg>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full">
+                            ${template.category}
+                        </span>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 dark:text-white text-sm mb-2">${template.name}</h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">${template.description}</p>
+                    <div class="text-xs text-blue-600 dark:text-blue-400 font-medium">${template.expected_impact}</div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'maintenance': 'bg-red-500',
+                'optimization': 'bg-green-500',
+                'branding': 'bg-purple-500',
+                'compliance': 'bg-blue-500'
+            };
+            return colors[category] || 'bg-gray-500';
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'maintenance': '<path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"/>',
+                'optimization': '<path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>',
+                'branding': '<path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>',
+                'compliance': '<path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>'
+            };
+            return icons[category] || '<path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2Z"/>';
+        }
+
+        async function runTemplateScenario(templateKey, templateName) {
+            try {
+                // First, load the template details
+                const templateResponse = await fetch('/api/whatif/templates/');
+                const templateData = await templateResponse.json();
+                
+                if (!templateData.success) {
+                    throw new Error('Failed to load template details');
+                }
+                
+                const template = templateData.templates[templateKey];
+                
+                // Create scenario from template
+                const scenarioData = {
+                    name: `${templateName} - ${new Date().toLocaleDateString()}`,
+                    parameters: template.parameters,
+                    modifications: template.modifications
+                };
+                
+                const createResponse = await fetch('/api/whatif/create/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(scenarioData)
+                });
+                
+                const createResult = await createResponse.json();
+                
+                if (createResult.success) {
+                    currentScenarioId = createResult.scenario_id;
+                    
+                    // Run analysis
+                    await runScenarioAnalysis(currentScenarioId, templateName);
+                } else {
+                    throw new Error(createResult.error);
+                }
+                
+            } catch (error) {
+                console.error('Failed to run template scenario:', error);
+                showNotification('Failed to run scenario: ' + error.message, 'error');
+            }
+        }
+
+        async function createCustomScenario() {
+            const name = document.getElementById('scenario-name').value;
+            const numTrains = document.getElementById('scenario-trains').value;
+            
+            if (!name.trim()) {
+                showNotification('Please enter a scenario name', 'warning');
+                return;
+            }
+            
+            if (!selectedScenarioType) {
+                showNotification('Please select a scenario type', 'warning');
+                return;
+            }
+            
+            try {
+                const scenarioData = {
+                    name: name,
+                    parameters: { num_trains: parseInt(numTrains) },
+                    modifications: getModificationsByType(selectedScenarioType)
+                };
+                
+                const response = await fetch('/api/whatif/create/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(scenarioData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentScenarioId = result.scenario_id;
+                    await runScenarioAnalysis(currentScenarioId, name);
+                    
+                    // Reset form
+                    document.getElementById('scenario-name').value = '';
+                    selectedScenarioType = null;
+                    document.querySelectorAll('.scenario-type-btn').forEach(btn => {
+                        btn.classList.remove('bg-purple-100', 'border-purple-500', 'text-purple-700');
+                    });
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                console.error('Failed to create custom scenario:', error);
+                showNotification('Failed to create scenario: ' + error.message, 'error');
+            }
+        }
+
+        function getModificationsByType(type) {
+            const modifications = {
+                'maintenance': {
+                    'add_maintenance': {
+                        'TR001': {'priority': 'HIGH', 'description': 'Emergency maintenance required'},
+                        'TR002': {'priority': 'MEDIUM', 'description': 'Scheduled maintenance'}
+                    }
+                },
+                'optimization': {
+                    'complete_maintenance': ['TR003', 'TR004'],
+                    'update_cleaning': {'TR005': true, 'TR006': true}
+                },
+                'branding': {
+                    'update_branding': {
+                        'TR001': {'required_hours': 120, 'achieved_hours': 0},
+                        'TR002': {'required_hours': 100, 'achieved_hours': 30}
+                    }
+                },
+                'custom': {
+                    'adjust_mileage': {'TR001': 100, 'TR002': -50}
+                }
+            };
+            return modifications[type] || {};
+        }
+
+        async function runScenarioAnalysis(scenarioId, scenarioName) {
+            showAnalysisLoading(scenarioName);
+            
+            try {
+                const response = await fetch('/api/whatif/analyze/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ scenario_id: scenarioId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayAnalysisResults(result.analysis);
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                console.error('Analysis failed:', error);
+                showNotification('Analysis failed: ' + error.message, 'error');
+                hideAnalysisLoading();
+            }
+        }
+
+        function showAnalysisLoading(scenarioName) {
+            const resultsDiv = document.getElementById('whatif-results');
+            resultsDiv.classList.remove('hidden');
+            resultsDiv.innerHTML = `
+                <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent"></div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Analyzing Scenario</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">"${scenarioName}"</p>
+                    <p class="text-xs text-blue-600 dark:text-blue-400 mt-2">AI is processing scenario impacts and generating insights...</p>
+                </div>
+            `;
+        }
+
+        function hideAnalysisLoading() {
+            const resultsDiv = document.getElementById('whatif-results');
+            resultsDiv.classList.add('hidden');
+        }
+
+        function displayAnalysisResults(analysis) {
+            const resultsDiv = document.getElementById('whatif-results');
+            resultsDiv.classList.remove('hidden');
+            
+            const comparison = analysis.comparison;
+            const insights = analysis.ai_insights;
+            const recommendations = analysis.recommendations;
+            
+            resultsDiv.innerHTML = `
+                <div class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 border border-green-200 dark:border-green-800 rounded-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-600 to-blue-600 px-6 py-4">
+                        <h3 class="text-xl font-bold text-white">Analysis Results: ${analysis.scenario_name}</h3>
+                        <p class="text-green-100 text-sm mt-1">AI-powered scenario analysis with predictive insights</p>
+                    </div>
+                    
+                    <div class="p-6 space-y-6">
+                        <!-- Performance Metrics -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="text-2xl font-bold ${comparison.performance_impact.risk_improvement ? 'text-green-600' : 'text-red-600'} dark:${comparison.performance_impact.risk_improvement ? 'text-green-400' : 'text-red-400'}">
+                                            ${comparison.performance_impact.risk_change > 0 ? '+' : ''}${(comparison.performance_impact.risk_change * 100).toFixed(1)}%
+                                        </div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Risk Change</div>
+                                    </div>
+                                    <div class="w-8 h-8 ${comparison.performance_impact.risk_improvement ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
+                                        <svg class="w-4 h-4 ${comparison.performance_impact.risk_improvement ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
+                                            ${comparison.performance_impact.risk_improvement ? 
+                                                '<path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>' : 
+                                                '<path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"/>'}
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="text-2xl font-bold ${comparison.summary.candidates_change >= 0 ? 'text-green-600' : 'text-red-600'} dark:${comparison.summary.candidates_change >= 0 ? 'text-green-400' : 'text-red-400'}">
+                                            ${comparison.summary.candidates_change > 0 ? '+' : ''}${comparison.summary.candidates_change}
+                                        </div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Fleet Change</div>
+                                    </div>
+                                    <div class="w-8 h-8 ${comparison.summary.candidates_change >= 0 ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
+                                        <svg class="w-4 h-4 ${comparison.summary.candidates_change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M3 13H11V11H3V13M3 17H11V15H3V17M3 9H11V7H3V9M16 3V13L21 8L16 3Z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="text-2xl font-bold ${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-600' : 'text-red-600'} dark:${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-400' : 'text-red-400'}">
+                                            ${comparison.performance_impact.efficiency_change > 0 ? '+' : ''}${comparison.performance_impact.efficiency_change.toFixed(1)}%
+                                        </div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Efficiency</div>
+                                    </div>
+                                    <div class="w-8 h-8 ${comparison.performance_impact.efficiency_change >= 0 ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
+                                        <svg class="w-4 h-4 ${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Insights -->
+                        <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl p-4">
+                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                                <svg class="w-5 h-5 text-purple-600 dark:text-purple-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                                </svg>
+                                AI Insights
+                            </h4>
+                            <div class="space-y-2">
+                                ${insights.map(insight => `
+                                    <div class="flex items-start space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
+                                        <div class="w-6 h-6 ${insight.impact === 'positive' ? 'bg-green-100 dark:bg-green-800' : 'bg-orange-100 dark:bg-orange-800'} rounded-full flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-3 h-3 ${insight.impact === 'positive' ? 'text-green-600 dark:text-green-400' : 'text-orange-600 dark:text-orange-400'}" fill="currentColor" viewBox="0 0 24 24">
+                                                ${insight.impact === 'positive' ? 
+                                                    '<path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>' : 
+                                                    '<path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>'}
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-gray-900 dark:text-white">${insight.message}</p>
+                                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">${insight.details}</p>
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">${Math.round(insight.confidence * 100)}% confidence</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        ${recommendations.length > 0 ? `
+                            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                                    <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+                                    </svg>
+                                    Smart Recommendations
+                                </h4>
+                                <div class="space-y-3">
+                                    ${recommendations.map(rec => `
+                                        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border-l-4 ${getPriorityBorderColor(rec.priority)}">
+                                            <div class="flex items-start justify-between">
+                                                <div class="flex-1">
+                                                    <h5 class="font-medium text-gray-900 dark:text-white">${rec.title}</h5>
+                                                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">${rec.description}</p>
+                                                    <p class="text-xs text-gray-500 dark:text-gray-500 mt-2">${rec.rationale}</p>
+                                                </div>
+                                                <span class="text-xs px-2 py-1 ${getPriorityBadgeColor(rec.priority)} rounded-full">
+                                                    ${rec.priority.toUpperCase()}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Action Buttons -->
+                        <div class="flex space-x-3">
+                            <button onclick="exportScenarioReport()" 
+                                    class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                </svg>
+                                <span>Export Report</span>
+                            </button>
+                            <button onclick="runSensitivityAnalysis()" 
+                                    class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                                </svg>
+                                <span>Sensitivity Analysis</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getPriorityBorderColor(priority) {
+            const colors = {
+                'high': 'border-red-500',
+                'medium': 'border-yellow-500',
+                'low': 'border-green-500'
+            };
+            return colors[priority] || 'border-gray-500';
+        }
+
+        function getPriorityBadgeColor(priority) {
+            const colors = {
+                'high': 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300',
+                'medium': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300',
+                'low': 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300'
+            };
+            return colors[priority] || 'bg-gray-100 text-gray-800';
+        }
+
+        async function runSensitivityAnalysis() {
+            if (!currentScenarioId) {
+                showNotification('Please create a scenario first', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/whatif/sensitivity/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ 
+                        scenario_id: currentScenarioId,
+                        parameters: ['num_trains', 'risk_threshold']
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    displaySensitivityResults(result.sensitivity_analysis);
+                } else {
+                    throw new Error(result.error);
+                }
+
+            } catch (error) {
+                console.error('Sensitivity analysis failed:', error);
+                showNotification('Sensitivity analysis failed: ' + error.message, 'error');
+            }
+        }
+
+        function displaySensitivityResults(results) {
+            // Create a modal or expand existing results to show sensitivity analysis
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4 rounded-t-2xl">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white">Sensitivity Analysis Results</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-white hover:text-gray-200">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        ${Object.entries(results).map(([param, data]) => `
+                            <div class="mb-6">
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-3">${param.replace('_', ' ').toUpperCase()} Sensitivity</h4>
+                                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Optimal Value: <span class="font-medium">${data.optimal_value}</span></p>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400">Sensitivity Score: <span class="font-medium">${(data.sensitivity_score * 100).toFixed(1)}%</span></p>
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">
+                                            Values tested: ${data.values_tested?.join(', ') || 'Various scenarios'}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        async function exportScenarioReport() {
+            if (!currentScenarioId) {
+                showNotification('No scenario to export', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/whatif/report/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ scenario_id: currentScenarioId })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Create and download the report
+                    const blob = new Blob([JSON.stringify(result.report, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `scenario-report-${new Date().toISOString().slice(0, 10)}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showNotification('Report exported successfully', 'success');
+                } else {
+                    throw new Error(result.error);
+                }
+
+            } catch (error) {
+                console.error('Export failed:', error);
+                showNotification('Export failed: ' + error.message, 'error');
+            }
+        }
+
+        async function loadAIInsights() {
+            try {
+                const response = await fetch('/api/whatif/insights/');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateInsightsSummary(data.insights);
+                }
+            } catch (error) {
+                console.error('Failed to load AI insights:', error);
+            }
+        }
+
+        function updateInsightsSummary(insights) {
+            document.getElementById('ai-insights-summary').innerHTML = 
+                `${insights.fleet_status.total_trains} trains available, ${insights.fleet_status.maintenance_jobs} in maintenance`;
+            
+            document.getElementById('ai-recommendations-summary').innerHTML = 
+                `${insights.ai_recommendations.length} optimization opportunities identified`;
+            
+            document.getElementById('risk-assessment-summary').innerHTML = 
+                `${insights.risk_indicators.length} risk indicators detected`;
+        }
+
+        function setupScenarioTypeButtons() {
+            document.querySelectorAll('.scenario-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active state from all buttons
+                    document.querySelectorAll('.scenario-type-btn').forEach(b => {
+                        b.classList.remove('bg-purple-100', 'dark:bg-purple-900/50', 'border-purple-500', 'text-purple-700', 'dark:text-purple-300');
+                    });
+                    
+                    // Add active state to clicked button
+                    this.classList.add('bg-purple-100', 'dark:bg-purple-900/50', 'border-purple-500', 'text-purple-700', 'dark:text-purple-300');
+                    
+                    selectedScenarioType = this.dataset.type;
+                });
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationColor(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 flex items-center justify-center rounded-full ${getNotificationIconBg(type)}">
+                        <svg class="w-4 h-4 ${getNotificationIconColor(type)}" fill="currentColor" viewBox="0 0 24 24">
+                            ${getNotificationIcon(type)}
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function getNotificationColor(type) {
+            const colors = {
+                'success': 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-200',
+                'error': 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200',
+                'warning': 'bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 text-yellow-800 dark:text-yellow-200',
+                'info': 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-200'
+            };
+            return colors[type] || colors.info;
+        }
+
+        function getNotificationIconBg(type) {
+            const colors = {
+                'success': 'bg-green-100 dark:bg-green-800',
+                'error': 'bg-red-100 dark:bg-red-800',
+                'warning': 'bg-yellow-100 dark:bg-yellow-800',
+                'info': 'bg-blue-100 dark:bg-blue-800'
+            };
+            return colors[type] || colors.info;
+        }
+
+        function getNotificationIconColor(type) {
+            const colors = {
+                'success': 'text-green-600 dark:text-green-400',
+                'error': 'text-red-600 dark:text-red-400',
+                'warning': 'text-yellow-600 dark:text-yellow-400',
+                'info': 'text-blue-600 dark:text-blue-400'
+            };
+            return colors[type] || colors.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'success': '<path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>',
+                'error': '<path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>',
+                'warning': '<path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>',
+                'info': '<path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>'
+            };
+            return icons[type] || icons.info;
         }
     </script>
 </body>

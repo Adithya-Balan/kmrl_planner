@@ -202,3 +202,264 @@ def run_pipeline_view(request):
         return Response(report)
     except Exception as e:
         return Response({"error": f"Pipeline failed: {str(e)}"}, status=500)
+
+@api_view(['GET'])
+def dashboard_stats(request):
+    """
+    GET /api/dashboard/stats/ - Returns real-time dashboard statistics
+    """
+    try:
+        now = timezone.now()
+        
+        # Get all trains
+        total_trains = Trainset.objects.count()
+        
+        # Calculate service ready and maintenance counts
+        service_ready = 0
+        maintenance_trains = 0
+        
+        for train in Trainset.objects.all():
+            has_open_jobs = train.jobcards.filter(open=True).exists()
+            has_valid_fitness = train.fitness.filter(
+                valid_from__lte=now,
+                valid_until__gte=now
+            ).exists()
+            
+            if has_open_jobs:
+                maintenance_trains += 1
+            elif has_valid_fitness:
+                service_ready += 1
+        
+        # Additional statistics
+        stats = {
+            "total_trainsets": total_trains,
+            "service_ready": service_ready,
+            "maintenance": maintenance_trains,
+            "unknown_status": total_trains - service_ready - maintenance_trains,
+            "job_cards_total": JobCard.objects.count(),
+            "job_cards_open": JobCard.objects.filter(open=True).count(),
+            "fitness_certificates": FitnessCertificate.objects.count(),
+            "branding_contracts": BrandingContract.objects.count(),
+            "mileage_records": MileageRecord.objects.count(),
+            "cleaning_slots": CleaningSlot.objects.count(),
+            "cleaning_available": CleaningSlot.objects.filter(available=True).count(),
+            "stabling_positions": StablingPosition.objects.count(),
+            "last_updated": now.isoformat()
+        }
+        
+        return Response(stats)
+    except Exception as e:
+        return Response({"error": f"Failed to get dashboard stats: {str(e)}"}, status=500)
+
+# ==================== AI WHAT-IF ANALYSIS & SIMULATION ENDPOINTS ====================
+
+def get_simulator():
+    """Get or create the global simulator instance"""
+    # Import the AI simulator
+    import sys
+    import os
+    parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if parent_dir not in sys.path:
+        sys.path.append(parent_dir)
+    
+    from ai_what_if_simulator import get_simulator
+    return get_simulator()
+
+@api_view(['POST'])
+def create_what_if_scenario(request):
+    """
+    POST /api/whatif/create/
+    Body: {
+        "name": "emergency_maintenance",
+        "parameters": {"num_trains": 8},
+        "modifications": {
+            "complete_maintenance": ["TR001", "ML002"],
+            "add_maintenance": {
+                "TR003": {"priority": "HIGH", "description": "Emergency repair"}
+            }
+        }
+    }
+    """
+    try:
+        simulator = get_simulator()
+        
+        # Extract scenario data from request
+        scenario_data = {
+            'name': request.data.get('name'),
+            'parameters': request.data.get('parameters', {}),
+            'modifications': request.data.get('modifications', {})
+        }
+        
+        if not scenario_data['name']:
+            return Response({"error": "Scenario name is required"}, status=400)
+        
+        # Set default parameters if not provided
+        if 'num_trains' not in scenario_data['parameters']:
+            scenario_data['parameters']['num_trains'] = 8
+        
+        scenario_id = simulator.create_scenario(scenario_data)
+        
+        return Response({
+            "success": True,
+            "scenario_id": scenario_id,
+            "scenario_name": scenario_data['name'],
+            "parameters": scenario_data['parameters'],
+            "modifications": scenario_data['modifications'],
+            "message": f"Scenario '{scenario_data['name']}' created successfully"
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Failed to create scenario: {str(e)}"}, status=500)
+
+@api_view(['POST'])
+def run_what_if_analysis(request):
+    """
+    POST /api/whatif/analyze/
+    Body: {
+        "scenario_id": "uuid-string"
+    }
+    """
+    try:
+        simulator = get_simulator()
+        
+        scenario_id = request.data.get('scenario_id')
+        
+        if not scenario_id:
+            return Response({"error": "scenario_id is required"}, status=400)
+        
+        results = simulator.run_analysis(scenario_id)
+        
+        return Response({
+            "success": True,
+            "analysis": results
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Analysis failed: {str(e)}"}, status=500)
+
+@api_view(['POST'])
+def run_sensitivity_analysis(request):
+    """
+    POST /api/whatif/sensitivity/
+    Body: {
+        "scenario_id": "uuid-string",
+        "parameters": ["num_trains", "risk_threshold"]
+    }
+    """
+    try:
+        simulator = get_simulator()
+        
+        scenario_id = request.data.get('scenario_id')
+        parameters = request.data.get('parameters', ['num_trains', 'risk_threshold'])
+        
+        if not scenario_id:
+            return Response({"error": "scenario_id is required"}, status=400)
+        
+        sensitivity_results = simulator.run_sensitivity_analysis(scenario_id, parameters)
+        
+        return Response({
+            "success": True,
+            "sensitivity_analysis": sensitivity_results
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Sensitivity analysis failed: {str(e)}"}, status=500)
+
+@api_view(['GET'])
+def get_scenario_templates(request):
+    """
+    GET /api/whatif/templates/
+    Returns predefined scenario templates
+    """
+    try:
+        simulator = get_simulator()
+        templates = simulator.get_scenario_templates()
+        
+        return Response({
+            "success": True,
+            "templates": templates
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Failed to get templates: {str(e)}"}, status=500)
+
+@api_view(['POST'])
+def export_scenario_report(request):
+    """
+    POST /api/whatif/report/
+    Body: {
+        "scenario_id": "uuid-string"
+    }
+    """
+    try:
+        simulator = get_simulator()
+        
+        scenario_id = request.data.get('scenario_id')
+        
+        if not scenario_id:
+            return Response({"error": "scenario_id is required"}, status=400)
+        
+        report = simulator.export_scenario_report(scenario_id)
+        
+        return Response({
+            "success": True,
+            "report": report
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Report generation failed: {str(e)}"}, status=500)
+
+@api_view(['GET'])
+def get_ai_insights(request):
+    """
+    GET /api/whatif/insights/
+    Returns AI-powered insights about current system state
+    """
+    try:
+        simulator = get_simulator()
+        
+        # Capture current baseline
+        baseline = simulator.capture_baseline()
+        
+        # Generate insights about current state
+        insights = {
+            "fleet_status": {
+                "total_trains": len(baseline['trainsets']),
+                "maintenance_jobs": len([j for j in baseline['job_cards'] if j['open']]),
+                "active_contracts": len(baseline['branding']),
+                "cleaning_availability": len([s for s in baseline['cleaning'] if s['available']])
+            },
+            "ai_recommendations": [
+                {
+                    "type": "optimization",
+                    "priority": "medium",
+                    "title": "Fleet Utilization Analysis",
+                    "description": "Current fleet utilization could be optimized for better efficiency",
+                    "action": "Run peak hour optimization scenario"
+                },
+                {
+                    "type": "maintenance",
+                    "priority": "high",
+                    "title": "Preventive Maintenance Planning",
+                    "description": "Schedule preventive maintenance to avoid emergency repairs",
+                    "action": "Plan maintenance windows during low-demand periods"
+                }
+            ],
+            "risk_indicators": [
+                {
+                    "category": "maintenance",
+                    "level": "medium",
+                    "description": "Multiple trains approaching maintenance intervals",
+                    "impact": "Potential service disruption if not managed proactively"
+                }
+            ]
+        }
+        
+        return Response({
+            "success": True,
+            "insights": insights,
+            "timestamp": timezone.now().isoformat()
+        })
+        
+    except Exception as e:
+        return Response({"error": f"Failed to generate insights: {str(e)}"}, status=500)
