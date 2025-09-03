@@ -1,0 +1,154 @@
+INFO 2025-09-02 23:44:01,721 autoreload 2408124 129834008395904 Watching for file changes with StatReloader
+INFO 2025-09-02 23:44:03,663 basehttp 2408124 129832106112704 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:44:03,877 log 2408124 129832106112704 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:44:03,878 log 2408124 129832097720000 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:44:03,879 basehttp 2408124 129832106112704 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:44:03,879 basehttp 2408124 129832097720000 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:44:04,869 basehttp 2408124 129832097720000 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:44:04,995 log 2408124 129832097720000 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:44:04,995 log 2408124 129832106112704 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:44:04,996 basehttp 2408124 129832106112704 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:44:04,996 basehttp 2408124 129832097720000 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:44:08,274 log 2408124 129832106112704 Not Found: /login/
+WARNING 2025-09-02 23:44:08,275 basehttp 2408124 129832106112704 "GET /login/ HTTP/1.1" 404 5546
+INFO 2025-09-02 23:44:12,508 basehttp 2408124 129832106112704 "GET /admin/myapp/others/ HTTP/1.1" 302 0
+INFO 2025-09-02 23:44:12,524 basehttp 2408124 129832106112704 "GET /admin/login/?next=/admin/myapp/others/ HTTP/1.1" 200 4216
+INFO 2025-09-02 23:44:12,581 basehttp 2408124 129832087230144 "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+INFO 2025-09-02 23:44:12,582 basehttp 2408124 129832106112704 "GET /static/admin/css/base.css HTTP/1.1" 200 22120
+INFO 2025-09-02 23:44:12,582 basehttp 2408124 129832097720000 "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+INFO 2025-09-02 23:44:12,586 basehttp 2408124 129832097720000 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+INFO 2025-09-02 23:44:12,586 basehttp 2408124 129832087230144 "GET /static/admin/css/login.css HTTP/1.1" 200 951
+INFO 2025-09-02 23:44:12,626 basehttp 2408124 129832106112704 "GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+INFO 2025-09-02 23:44:12,629 basehttp 2408124 129832087230144 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+INFO 2025-09-02 23:44:16,738 basehttp 2408124 129832087230144 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-09-02 23:44:16,745 basehttp 2408124 129832087230144 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4190
+WARNING 2025-09-02 23:45:03,696 log 2408889 134548457427072 Not Found: /dashboard/
+INFO 2025-09-02 23:45:15,073 basehttp 2408124 129832087230144 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:45:15,309 log 2408124 129832106112704 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:45:15,311 log 2408124 129832087230144 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:45:15,311 basehttp 2408124 129832106112704 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:45:15,311 basehttp 2408124 129832087230144 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:45:16,575 basehttp 2408124 129832087230144 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:45:16,709 log 2408124 129832087230144 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:45:16,709 basehttp 2408124 129832087230144 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:45:16,710 log 2408124 129832106112704 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:45:16,710 basehttp 2408124 129832106112704 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:46:51,563 autoreload 2410321 125513900896384 Watching for file changes with StatReloader
+INFO 2025-09-02 23:46:56,746 basehttp 2408124 129832106112704 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:46:56,883 log 2408124 129832106112704 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:46:56,884 log 2408124 129832087230144 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:46:56,884 basehttp 2408124 129832087230144 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:46:56,884 basehttp 2408124 129832106112704 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:46:57,729 basehttp 2408124 129832106112704 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:46:57,849 log 2408124 129832106112704 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:46:57,850 log 2408124 129832087230144 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:46:57,850 basehttp 2408124 129832106112704 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:46:57,850 basehttp 2408124 129832087230144 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:47:25,788 autoreload 2411072 132406209970304 Watching for file changes with StatReloader
+INFO 2025-09-02 23:47:30,665 basehttp 2411072 132404306601664 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:47:30,905 log 2411072 132404306601664 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:47:30,907 log 2411072 132404296111808 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:47:30,907 basehttp 2411072 132404306601664 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:30,908 basehttp 2411072 132404296111808 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:31,153 log 2411072 132404296111808 Not Found: /favicon.ico
+WARNING 2025-09-02 23:47:31,153 basehttp 2411072 132404296111808 "GET /favicon.ico HTTP/1.1" 404 5561
+INFO 2025-09-02 23:47:34,612 basehttp 2411072 132404296111808 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:47:34,749 log 2411072 132404296111808 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:47:34,750 log 2411072 132404306601664 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:47:34,750 basehttp 2411072 132404296111808 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:34,750 basehttp 2411072 132404306601664 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:47:34,762 basehttp 2411072 132404306601664 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:47:34,883 log 2411072 132404306601664 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:47:34,885 log 2411072 132404296111808 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:47:34,885 basehttp 2411072 132404306601664 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:34,886 basehttp 2411072 132404296111808 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+INFO 2025-09-02 23:47:34,942 basehttp 2411072 132404306601664 "GET / HTTP/1.1" 200 135089
+WARNING 2025-09-02 23:47:35,061 log 2411072 132404306601664 Forbidden: /api/whatif/templates/
+WARNING 2025-09-02 23:47:35,062 log 2411072 132404296111808 Forbidden: /api/whatif/insights/
+WARNING 2025-09-02 23:47:35,063 basehttp 2411072 132404306601664 "GET /api/whatif/templates/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:35,063 basehttp 2411072 132404296111808 "GET /api/whatif/insights/ HTTP/1.1" 403 58
+WARNING 2025-09-02 23:47:43,990 log 2411072 132404306601664 Not Found: /login
+WARNING 2025-09-02 23:47:43,990 basehttp 2411072 132404306601664 "GET /login HTTP/1.1" 404 5543
+WARNING 2025-09-02 23:47:45,565 log 2411072 132404306601664 Not Found: /login
+WARNING 2025-09-02 23:47:45,566 basehttp 2411072 132404306601664 "GET /login HTTP/1.1" 404 5543
+INFO 2025-09-02 23:48:11,924 basehttp 2411072 132404306601664 "GET /auth/login HTTP/1.1" 301 0
+INFO 2025-09-02 23:48:11,936 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:48:14,164 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:48:35,318 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:48:35,495 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:48:36,419 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+ERROR 2025-09-02 23:48:59,829 log 2411072 132404296111808 Internal Server Error: /auth/password/reset/
+Traceback (most recent call last):
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: authentication/password_reset.html
+ERROR 2025-09-02 23:48:59,830 basehttp 2411072 132404296111808 "GET /auth/password/reset/ HTTP/1.1" 500 94244
+INFO 2025-09-02 23:49:02,063 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:49:02,241 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:49:03,094 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+ERROR 2025-09-02 23:49:04,656 log 2411072 132404296111808 Internal Server Error: /auth/password/reset/
+Traceback (most recent call last):
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: authentication/password_reset.html
+ERROR 2025-09-02 23:49:04,657 basehttp 2411072 132404296111808 "GET /auth/password/reset/ HTTP/1.1" 500 94244
+INFO 2025-09-02 23:49:24,610 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:49:24,792 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+INFO 2025-09-02 23:49:25,688 basehttp 2411072 132404296111808 "GET /auth/login/ HTTP/1.1" 200 9688
+WARNING 2025-09-02 23:49:42,557 log 2411072 132404296111808 Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-09-02 23:49:42,557 basehttp 2411072 132404296111808 "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 5672
+INFO 2025-09-02 23:50:02,487 basehttp 2411072 132404296111808 "POST /auth/login/ HTTP/1.1" 200 10083
+INFO 2025-09-02 23:50:11,052 basehttp 2411072 132404296111808 "POST /auth/login/ HTTP/1.1" 200 10083
+ERROR 2025-09-02 23:50:16,536 log 2411072 132404296111808 Internal Server Error: /auth/password/reset/
+Traceback (most recent call last):
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya-balan/SIH/myvenv/lib/python3.12/site-packages/django/template/loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: authentication/password_reset.html
+ERROR 2025-09-02 23:50:16,536 basehttp 2411072 132404296111808 "GET /auth/password/reset/ HTTP/1.1" 500 94244
+INFO 2025-09-02 23:50:24,830 autoreload 2408124 129834008395904 /home/adithya-balan/SIH/kmrl_planner/kmrl_planner/settings.py changed, reloading.
+INFO 2025-09-02 23:50:25,235 autoreload 2411072 132406209970304 /home/adithya-balan/SIH/kmrl_planner/authentication/models.py changed, reloading.

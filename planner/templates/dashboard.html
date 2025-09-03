@@ -63,6 +63,41 @@
         .animate-slideIn {
             animation: slideIn 0.3s ease-out;
         }
+        
+        /* Scenario Template Active States */
+        .scenario-template {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scenario-template:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .scenario-template.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .scenario-template.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(99, 102, 241, 0.2) 100%);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+        
+        .scenario-template .active-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .scenario-template.active .active-indicator {
+            opacity: 1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
     </style>
 </head>
 <body class="bg-gray-50 dark:bg-gray-950 min-h-screen antialiased">
@@ -124,11 +159,11 @@
                         <div class="text-sm text-gray-500 dark:text-gray-400">Total Trainsets</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-green-600 dark:text-green-400">18</div>
+                        <div class="text-2xl font-bold text-green-600 dark:text-green-400">17</div>
                         <div class="text-sm text-gray-500 dark:text-gray-400">Service Ready</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-orange-600 dark:text-orange-400">7</div>
+                        <div class="text-2xl font-bold text-orange-600 dark:text-orange-400">5</div>
                         <div class="text-sm text-gray-500 dark:text-gray-400">Maintenance</div>
                     </div>
                 </div>
@@ -407,181 +442,320 @@
 
         <!-- Results Dashboard -->
         <div id="results-section" class="hidden animate-slideIn">
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-card border border-gray-100 dark:border-gray-700 overflow-hidden">
-                <div class="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 px-6 py-5 border-b border-green-200 dark:border-green-800">
+            <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 dark:border-gray-700/50 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 dark:from-blue-900/30 dark:to-indigo-900/30 px-6 py-5 border-b border-blue-200/50 dark:border-blue-800/50 backdrop-blur-sm">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-xl ring-4 ring-blue-500/20">
                                 <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M9 17H7V10H9V17M13 17H11V7H13V17M17 17H15V13H17V17Z"/>
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Analysis Results</h2>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">AI-powered recommendations with detailed insights</p>
+                                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Analysis Results Dashboard</h2>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Comprehensive AI-powered optimization insights</p>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-2 text-sm">
-                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                            <span class="text-gray-500 dark:text-gray-400 font-medium">Analysis Complete</span>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-gray-900 dark:text-white">Analysis Complete</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">Real-time Processing</div>
+                            </div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse shadow-lg ring-2 ring-green-400/50"></div>
                         </div>
                     </div>
                 </div>
                 
                 <div class="p-6">
-                    <!-- Performance Metrics -->
-                    <div id="stats-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                        <!-- Stats will be populated by JavaScript -->
+                    <!-- Main Content Container with Glass Effect -->
+                    <div class="bg-gradient-to-br from-blue-50/60 to-indigo-50/60 dark:from-gray-700/40 dark:to-gray-800/40 backdrop-blur-sm rounded-2xl p-6 mb-6 border border-white/30 dark:border-gray-600/30 shadow-xl">
+                        <!-- Core Metrics Overview -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                            <div class="text-center group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-blue-500/20">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M3 13H11V11H3V13M3 17H11V15H3V17M3 9H11V7H3V9M16 3V13L21 8L16 3Z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-lg font-bold text-gray-900 dark:text-white mb-1">Fleet Optimization</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Smart Resource Allocation</div>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-green-500/20">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-lg font-bold text-gray-900 dark:text-white mb-1">Safety Validation</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Compliance Verification</div>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-purple-500/20">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-lg font-bold text-gray-900 dark:text-white mb-1">Performance Analysis</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Efficiency Metrics</div>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-orange-500/20">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-lg font-bold text-gray-900 dark:text-white mb-1">Risk Assessment</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Predictive Analytics</div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Metrics Cards -->
+                        <div id="stats-container" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                            <!-- Stats will be populated by JavaScript -->
+                        </div>
+                        
                     </div>
 
-                    <!-- Conflicts & Issues -->
-                    <div id="conflicts-container" class="mb-8">
-                        <!-- Conflicts will be populated by JavaScript -->
-                    </div>
+                    <!-- Results Content Sections -->
+                    <div class="space-y-6">
 
-                    <!-- Train Rankings -->
-                    <div id="ranked-trains">
-                        <!-- Ranked train list will be populated by JavaScript -->
+                    <!-- Results Content Sections -->
+                    <div class="space-y-6">
+                        <!-- Conflicts & Issues -->
+                        <div id="conflicts-container" class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-white/40 dark:border-gray-600/40 shadow-lg">
+                            <!-- Conflicts will be populated by JavaScript -->
+                        </div>
+
+                        <!-- Train Rankings -->
+                        <div id="ranked-trains" class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-white/40 dark:border-gray-600/40 shadow-lg">
+                            <!-- Ranked train list will be populated by JavaScript -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- AI What-If Analysis & Simulation Section -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-card border border-gray-100 dark:border-gray-700 overflow-hidden">
-            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 px-6 py-5 border-b border-purple-200 dark:border-purple-800">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-xl font-bold text-gray-900 dark:text-white">AI What-If Analysis</h2>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Scenario testing and predictive analysis for optimal planning</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center space-x-2 text-sm">
-                        <div class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">AI Powered</span>
-                    </div>
+        <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 dark:border-gray-700/50 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-500/80 to-cyan-500/80 dark:from-blue-600/70 dark:to-cyan-600/70 backdrop-blur-sm px-6 py-5 border-b border-blue-200/50 dark:border-blue-700/50">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-xl ring-4 ring-white/30">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                    </svg>
                 </div>
+                <div>
+                    <h2 class="text-xl font-bold text-white">AI What-If Analysis</h2>
+                    <p class="text-blue-100 text-sm">Scenario testing and predictive analysis for optimal planning</p>
+                </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <div class="text-sm font-medium text-white">Active</div>
+                    <div class="text-xs text-blue-200">AI Engine v3.2</div>
+                </div>
+                <div class="w-3 h-3 bg-white rounded-full animate-pulse shadow-lg ring-2 ring-white/50"></div>
+                </div>
+            </div>
             </div>
             
             <div class="p-6">
+            <div class="bg-gradient-to-br from-blue-50/80 to-cyan-50/80 dark:from-blue-900/40 dark:to-cyan-900/40 backdrop-blur-sm rounded-xl p-6 mb-6 border border-blue-200/40 dark:border-blue-700/40 shadow-lg">
                 <!-- Quick Insights Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border border-blue-200 dark:border-blue-700 rounded-xl p-4">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-8 h-8 bg-blue-100 dark:bg-blue-800 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Current Status</h3>
-                        </div>
-                        <div id="ai-insights-summary" class="text-xs text-gray-600 dark:text-gray-400">
-                            Loading AI insights...
-                        </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 backdrop-blur-sm rounded-xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-blue-500/20">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
                     </div>
-                    
-                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-700 rounded-xl p-4">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-8 h-8 bg-green-100 dark:bg-green-800 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Recommendations</h3>
-                        </div>
-                        <div id="ai-recommendations-summary" class="text-xs text-gray-600 dark:text-gray-400">
-                            Analyzing optimization opportunities...
-                        </div>
+                    <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Fleet Status</div>
+                    <div id="ai-insights-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                    Loading AI insights...
                     </div>
-                    
-                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-700 rounded-xl p-4">
-                        <div class="flex items-center space-x-3 mb-3">
-                            <div class="w-8 h-8 bg-amber-100 dark:bg-amber-800 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Risk Assessment</h3>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 backdrop-blur-sm rounded-xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-cyan-500/20">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+                    </svg>
+                    </div>
+                    <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Recommendations</div>
+                    <div id="ai-recommendations-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                    Analyzing optimization opportunities...
+                    </div>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-600 backdrop-blur-sm rounded-xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-xl transition-all duration-300 ring-4 ring-blue-600/20">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
+                    </svg>
+                    </div>
+                    <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Risk Assessment</div>
+                    <div id="risk-assessment-summary" class="text-xs text-gray-600 dark:text-gray-400">
+                    Evaluating operational risks...
+                    </div>
+                </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Scenario Analysis:</label>
+                    <select id="quick-analysis-type" class="px-3 py-1.5 text-sm border border-blue-200 dark:border-blue-600 rounded-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                    <option value="optimization">Performance Optimization</option>
+                    <option value="maintenance">Maintenance Impact</option>
+                    <option value="risk">Risk Assessment</option>
+                    <option value="custom">Custom Scenario</option>
+                    </select>
+                </div>
+                
+                <button class="group relative bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform transition-all duration-200 hover:scale-105 ring-2 ring-blue-500/20" 
+                    onclick="runQuickAnalysis()">
+                    <span class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 4V1L8 5L12 9V6C15.31 6 18 8.69 18 12C18 15.31 15.31 18 12 18C8.69 18 6 15.31 6 12H4C4 16.42 7.58 20 12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4Z"/>
+                    </svg>
+                    <span>Generate Analysis</span>
+                    </span>
+                </button>
+                </div>
+            </div>
+
+            <!-- Scenario Templates -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
+                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M4 6H2V20C2 21.1 2.9 22 4 22H18V20H4V6M20 2H8C6.9 2 6 2.9 6 4V16C6 17.1 6.9 18 8 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2M20 16H8V4H20V16Z"/>
+                </svg>
+                <span>Scenario Templates</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="scenario-templates">
+                <!-- Templates will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Custom Scenario Builder -->
+            <div class="bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-xl p-6 border border-gray-200/60 dark:border-gray-700/60 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V5H19V19M17 12C17 14.76 14.76 17 12 17S7 14.76 7 12 9.24 7 12 7 17 9.24 17 12M12 9C10.34 9 9 10.34 9 12S10.34 15 12 15 15 13.66 15 12 13.66 9 12 9Z"/>
+                            </svg>
                         </div>
-                        <div id="risk-assessment-summary" class="text-xs text-gray-600 dark:text-gray-400">
-                            Evaluating operational risks...
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Custom Scenario Builder</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Create and test custom operational scenarios</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Scenario Templates -->
-                <div class="mb-6">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Scenario Templates</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="scenario-templates">
-                        <!-- Templates will be loaded dynamically -->
-                    </div>
-                </div>
+                <div class="space-y-6">
+                    <!-- Scenario Configuration -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Scenario Name
+                                </label>
+                                <input type="text" 
+                                       id="scenario-name" 
+                                       class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" 
+                                       placeholder="e.g., Peak Hour Optimization Test">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Fleet Size
+                                </label>
+                                <select id="scenario-trains" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                                    <option value="6">6 trains</option>
+                                    <option value="7">7 trains</option>
+                                    <option value="8" selected>8 trains (recommended)</option>
+                                    <option value="9">9 trains</option>
+                                    <option value="10">10 trains</option>
+                                </select>
+                            </div>
+                        </div>
 
-                <!-- Custom Scenario Builder -->
-                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mb-6">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Create Custom Scenario</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Scenario Types -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Scenario Name</label>
-                            <input type="text" id="scenario-name" 
-                                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500" 
-                                   placeholder="Enter scenario name">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Number of Trains</label>
-                            <select id="scenario-trains" 
-                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
-                                <option value="6">6 trains</option>
-                                <option value="7">7 trains</option>
-                                <option value="8" selected>8 trains</option>
-                                <option value="9">9 trains</option>
-                                <option value="10">10 trains</option>
-                            </select>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Scenario Type
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="scenario-type-btn group px-4 py-3 text-sm rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-all text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                        data-type="maintenance">
+                                    <div class="flex flex-col items-center space-y-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"/>
+                                        </svg>
+                                        <span class="font-medium">Emergency</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="scenario-type-btn group px-4 py-3 text-sm rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-all text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                        data-type="optimization">
+                                    <div class="flex flex-col items-center space-y-1">
+                                        <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                                        </svg>
+                                        <span class="font-medium">Optimization</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="scenario-type-btn group px-4 py-3 text-sm rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-all text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                        data-type="branding">
+                                    <div class="flex flex-col items-center space-y-1">
+                                        <svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
+                                        </svg>
+                                        <span class="font-medium">Branding</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="scenario-type-btn group px-4 py-3 text-sm rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-all text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                        data-type="custom">
+                                    <div class="flex flex-col items-center space-y-1">
+                                        <svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+                                        </svg>
+                                        <span class="font-medium">Custom</span>
+                                    </div>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="mt-4">
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Scenario Type</label>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
-                                    data-type="maintenance">Emergency Maintenance</button>
-                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
-                                    data-type="optimization">Peak Hour Optimization</button>
-                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
-                                    data-type="branding">Branding Campaign</button>
-                            <button class="scenario-type-btn px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors" 
-                                    data-type="custom">Custom</button>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-4 flex space-x-3">
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-center space-x-4 pt-4 border-t border-gray-200 dark:border-gray-600">
                         <button onclick="createCustomScenario()" 
-                                class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                                class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 4V1L8 5L12 9V6C15.31 6 18 8.69 18 12C18 15.31 15.31 18 12 18C8.69 18 6 15.31 6 12H4C4 16.42 7.58 20 12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4Z"/>
+                                <path d="M8 5V19L19 12L8 5Z"/>
                             </svg>
                             <span>Create & Analyze</span>
                         </button>
+                        
                         <button onclick="runSensitivityAnalysis()" 
-                                class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                                class="bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 px-6 py-2.5 rounded-lg font-medium transition-all duration-200 flex items-center space-x-2 hover:shadow-md">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
                             </svg>
-                            <span>Sensitivity Analysis</span>
+                            <span>Sensitivity Test</span>
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Analysis Results -->
-                <div id="whatif-results" class="hidden">
-                    <!-- Results will be populated dynamically -->
-                </div>
+            <!-- Analysis Results -->
+            <div id="whatif-results" class="hidden mt-6">
+                <!-- Results will be populated dynamically -->
             </div>
         </div>
     </main>
@@ -1044,6 +1218,67 @@
             return cookieValue;
         }
 
+        // Quick Analysis Function for AI What-If Section
+        async function runQuickAnalysis() {
+            const analysisType = document.getElementById('quick-analysis-type').value;
+            
+            try {
+                // Create a quick scenario based on analysis type
+                const scenarioData = {
+                    name: `Quick ${analysisType.charAt(0).toUpperCase() + analysisType.slice(1)} Analysis - ${new Date().toLocaleDateString()}`,
+                    parameters: { num_trains: 8 },
+                    modifications: getQuickAnalysisModifications(analysisType)
+                };
+
+                const createResponse = await fetch('/api/whatif/create/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(scenarioData)
+                });
+
+                const createResult = await createResponse.json();
+
+                if (createResult.success) {
+                    currentScenarioId = createResult.scenario_id;
+                    await runScenarioAnalysis(currentScenarioId, scenarioData.name);
+                } else {
+                    throw new Error(createResult.error);
+                }
+
+            } catch (error) {
+                console.error('Quick analysis failed:', error);
+                showNotification('Analysis failed: ' + error.message, 'error');
+            }
+        }
+
+        function getQuickAnalysisModifications(type) {
+            const modifications = {
+                'optimization': {
+                    'complete_maintenance': ['TR003', 'TR004'],
+                    'update_cleaning': {'TR005': true, 'TR006': true}
+                },
+                'maintenance': {
+                    'add_maintenance': {
+                        'TR001': {'priority': 'HIGH', 'description': 'Emergency maintenance analysis'},
+                        'TR002': {'priority': 'MEDIUM', 'description': 'Scheduled maintenance review'}
+                    }
+                },
+                'risk': {
+                    'expire_fitness': ['TR007', 'TR008'],
+                    'adjust_mileage': {'TR009': 100, 'TR010': -50}
+                },
+                'custom': {
+                    'update_branding': {
+                        'TR001': {'required_hours': 120, 'achieved_hours': 60}
+                    }
+                }
+            };
+            return modifications[type] || {};
+        }
+
         // ==================== WHAT-IF ANALYSIS FUNCTIONS ====================
 
         let currentScenarioId = null;
@@ -1054,7 +1289,23 @@
             loadScenarioTemplates();
             loadAIInsights();
             setupScenarioTypeButtons();
+            initializeActiveStates();
         });
+
+        function initializeActiveStates() {
+            // Initialize scenario template event listeners
+            selectedTemplateKey = null;
+            
+            // Add global styles for active states
+            const style = document.createElement('style');
+            style.textContent = `
+                .scenario-template.selected {
+                    transform: translateY(-4px);
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                }
+            `;
+            document.head.appendChild(style);
+        }
 
         async function loadScenarioTemplates() {
             try {
@@ -1072,8 +1323,16 @@
         function displayScenarioTemplates(templates) {
             const container = document.getElementById('scenario-templates');
             container.innerHTML = Object.entries(templates).map(([key, template]) => `
-                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl p-4 hover:shadow-md transition-all duration-200 cursor-pointer"
-                     onclick="runTemplateScenario('${key}', '${template.name}')">
+                <div class="scenario-template bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl p-4 hover:shadow-md transition-all duration-200 cursor-pointer relative"
+                     data-template-key="${key}"
+                     onclick="selectTemplateScenario('${key}', '${template.name}')">
+                    <div class="absolute top-2 right-2 opacity-0 transition-opacity duration-200" id="active-indicator-${key}">
+                        <div class="w-6 h-6 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>
+                            </svg>
+                        </div>
+                    </div>
                     <div class="flex items-start justify-between mb-3">
                         <div class="w-10 h-10 ${getCategoryColor(template.category)} rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -1087,6 +1346,13 @@
                     <h4 class="font-semibold text-gray-900 dark:text-white text-sm mb-2">${template.name}</h4>
                     <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">${template.description}</p>
                     <div class="text-xs text-blue-600 dark:text-blue-400 font-medium">${template.expected_impact}</div>
+                    <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600">
+                        <button class="run-scenario-btn w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium py-2 px-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                onclick="event.stopPropagation(); runTemplateScenario('${key}', '${template.name}')"
+                                disabled>
+                            Run Analysis
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
@@ -1109,6 +1375,115 @@
                 'compliance': '<path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>'
             };
             return icons[category] || '<path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2Z"/>';
+        }
+
+        // Global variable to track selected template
+        let selectedTemplateKey = null;
+
+        function selectTemplateScenario(templateKey, templateName) {
+            // Remove active state from all templates
+            document.querySelectorAll('.scenario-template').forEach(template => {
+                template.classList.remove('active', 'ring-2', 'ring-blue-500', 'ring-opacity-50', 'bg-blue-50', 'dark:bg-blue-900/20');
+                template.classList.add('bg-white', 'dark:bg-gray-800');
+                
+                // Hide all active indicators
+                const indicator = template.querySelector('[id^="active-indicator-"]');
+                if (indicator) {
+                    indicator.classList.add('opacity-0');
+                }
+                
+                // Disable all run buttons
+                const runBtn = template.querySelector('.run-scenario-btn');
+                if (runBtn) {
+                    runBtn.disabled = true;
+                    runBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    runBtn.innerHTML = `
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"/>
+                        </svg>
+                        Run Analysis
+                    `;
+                }
+            });
+
+            // Add active state to selected template
+            const selectedTemplate = document.querySelector(`[data-template-key="${templateKey}"]`);
+            if (selectedTemplate) {
+                selectedTemplate.classList.remove('bg-white', 'dark:bg-gray-800');
+                selectedTemplate.classList.add('active');
+                
+                // Show active indicator with animation
+                const indicator = document.getElementById(`active-indicator-${templateKey}`);
+                if (indicator) {
+                    indicator.classList.remove('opacity-0');
+                    indicator.classList.add('active-indicator');
+                }
+                
+                // Enable and style run button for selected template
+                const runBtn = selectedTemplate.querySelector('.run-scenario-btn');
+                if (runBtn) {
+                    runBtn.disabled = false;
+                    runBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    runBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'hover:from-blue-700', 'hover:to-indigo-700', 'shadow-lg');
+                    runBtn.innerHTML = `
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5V19L19 12L8 5Z"/>
+                        </svg>
+                        Run Analysis
+                    `;
+                }
+            }
+
+            // Update global selection
+            selectedTemplateKey = templateKey;
+            
+            // Show selected scenario info
+            showSelectedScenarioInfo(templateKey, templateName);
+        }
+
+        function showSelectedScenarioInfo(templateKey, templateName) {
+            // Log selection for debugging
+            console.log(`Selected scenario template: ${templateName} (${templateKey})`);
+            
+            // Create elegant notification banner
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-4 rounded-xl shadow-2xl z-50 opacity-0 transition-all duration-300 transform translate-x-full border border-blue-500/20';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold">Scenario Selected</div>
+                        <div class="text-xs opacity-90">${templateName}</div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.style.display='none'" class="ml-2 p-1 hover:bg-white/20 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('opacity-0', 'translate-x-full');
+                notification.classList.add('translate-x-0');
+            }, 100);
+            
+            // Auto-remove after 4 seconds
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'translate-x-full');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
         }
 
         async function runTemplateScenario(templateKey, templateName) {
@@ -1290,89 +1665,72 @@
             const recommendations = analysis.recommendations;
             
             resultsDiv.innerHTML = `
-                <div class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 border border-green-200 dark:border-green-800 rounded-xl overflow-hidden">
-                    <div class="bg-gradient-to-r from-green-600 to-blue-600 px-6 py-4">
-                        <h3 class="text-xl font-bold text-white">Analysis Results: ${analysis.scenario_name}</h3>
-                        <p class="text-green-100 text-sm mt-1">AI-powered scenario analysis with predictive insights</p>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 rounded-t-xl">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white">${analysis.scenario_name}</h3>
+                                    <p class="text-blue-100 text-sm">Scenario Analysis Results</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-white">Complete</div>
+                                <div class="text-xs text-blue-200">Analysis</div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="p-6 space-y-6">
-                        <!-- Performance Metrics -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <div class="text-2xl font-bold ${comparison.performance_impact.risk_improvement ? 'text-green-600' : 'text-red-600'} dark:${comparison.performance_impact.risk_improvement ? 'text-green-400' : 'text-red-400'}">
-                                            ${comparison.performance_impact.risk_change > 0 ? '+' : ''}${(comparison.performance_impact.risk_change * 100).toFixed(1)}%
-                                        </div>
-                                        <div class="text-sm text-gray-500 dark:text-gray-400">Risk Change</div>
-                                    </div>
-                                    <div class="w-8 h-8 ${comparison.performance_impact.risk_improvement ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
-                                        <svg class="w-4 h-4 ${comparison.performance_impact.risk_improvement ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
-                                            ${comparison.performance_impact.risk_improvement ? 
-                                                '<path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>' : 
-                                                '<path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"/>'}
-                                        </svg>
-                                    </div>
+                    <div class="p-6">
+                        <!-- Key Metrics -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold ${comparison.performance_impact.risk_improvement ? 'text-green-600' : 'text-red-600'} mb-1">
+                                    ${comparison.performance_impact.risk_change > 0 ? '+' : ''}${(comparison.performance_impact.risk_change * 100).toFixed(1)}%
                                 </div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Risk Change</div>
                             </div>
                             
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <div class="text-2xl font-bold ${comparison.summary.candidates_change >= 0 ? 'text-green-600' : 'text-red-600'} dark:${comparison.summary.candidates_change >= 0 ? 'text-green-400' : 'text-red-400'}">
-                                            ${comparison.summary.candidates_change > 0 ? '+' : ''}${comparison.summary.candidates_change}
-                                        </div>
-                                        <div class="text-sm text-gray-500 dark:text-gray-400">Fleet Change</div>
-                                    </div>
-                                    <div class="w-8 h-8 ${comparison.summary.candidates_change >= 0 ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
-                                        <svg class="w-4 h-4 ${comparison.summary.candidates_change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M3 13H11V11H3V13M3 17H11V15H3V17M3 9H11V7H3V9M16 3V13L21 8L16 3Z"/>
-                                        </svg>
-                                    </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-1">
+                                    ${comparison.summary.candidates_change > 0 ? '+' : ''}${comparison.summary.candidates_change}
                                 </div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Fleet Change</div>
                             </div>
                             
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <div class="text-2xl font-bold ${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-600' : 'text-red-600'} dark:${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-400' : 'text-red-400'}">
-                                            ${comparison.performance_impact.efficiency_change > 0 ? '+' : ''}${comparison.performance_impact.efficiency_change.toFixed(1)}%
-                                        </div>
-                                        <div class="text-sm text-gray-500 dark:text-gray-400">Efficiency</div>
-                                    </div>
-                                    <div class="w-8 h-8 ${comparison.performance_impact.efficiency_change >= 0 ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800'} rounded-lg flex items-center justify-center">
-                                        <svg class="w-4 h-4 ${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
-                                        </svg>
-                                    </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold ${comparison.performance_impact.efficiency_change >= 0 ? 'text-green-600' : 'text-red-600'} mb-1">
+                                    ${comparison.performance_impact.efficiency_change > 0 ? '+' : ''}${comparison.performance_impact.efficiency_change.toFixed(1)}%
                                 </div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Efficiency</div>
                             </div>
                         </div>
 
                         <!-- AI Insights -->
-                        <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl p-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
-                                <svg class="w-5 h-5 text-purple-600 dark:text-purple-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                        <div class="mb-6">
+                            <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
                                 </svg>
-                                AI Insights
+                                Key Insights
                             </h4>
-                            <div class="space-y-2">
-                                ${insights.map(insight => `
-                                    <div class="flex items-start space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
-                                        <div class="w-6 h-6 ${insight.impact === 'positive' ? 'bg-green-100 dark:bg-green-800' : 'bg-orange-100 dark:bg-orange-800'} rounded-full flex items-center justify-center flex-shrink-0">
-                                            <svg class="w-3 h-3 ${insight.impact === 'positive' ? 'text-green-600 dark:text-green-400' : 'text-orange-600 dark:text-orange-400'}" fill="currentColor" viewBox="0 0 24 24">
-                                                ${insight.impact === 'positive' ? 
-                                                    '<path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"/>' : 
-                                                    '<path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>'}
-                                            </svg>
+                            <div class="space-y-3">
+                                ${insights.slice(0, 3).map(insight => `
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                                        <div class="flex items-start justify-between">
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white mb-1">${insight.message}</p>
+                                                <p class="text-xs text-gray-600 dark:text-gray-400">${insight.details}</p>
+                                            </div>
+                                            <div class="text-xs font-medium ${insight.impact === 'positive' ? 'text-green-600' : 'text-orange-600'} ml-3">
+                                                ${Math.round(insight.confidence * 100)}%
+                                            </div>
                                         </div>
-                                        <div class="flex-1">
-                                            <p class="text-sm font-medium text-gray-900 dark:text-white">${insight.message}</p>
-                                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">${insight.details}</p>
-                                        </div>
-                                        <div class="text-xs text-gray-500 dark:text-gray-400">${Math.round(insight.confidence * 100)}% confidence</div>
                                     </div>
                                 `).join('')}
                             </div>
@@ -1380,23 +1738,22 @@
 
                         <!-- Recommendations -->
                         ${recommendations.length > 0 ? `
-                            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
-                                    <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <div class="mb-6">
+                                <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                                    <svg class="w-4 h-4 text-green-600 dark:text-green-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
                                     </svg>
-                                    Smart Recommendations
+                                    Recommendations
                                 </h4>
                                 <div class="space-y-3">
-                                    ${recommendations.map(rec => `
-                                        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border-l-4 ${getPriorityBorderColor(rec.priority)}">
+                                    ${recommendations.slice(0, 2).map(rec => `
+                                        <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border-l-4 ${getPriorityBorderColor(rec.priority)}">
                                             <div class="flex items-start justify-between">
                                                 <div class="flex-1">
-                                                    <h5 class="font-medium text-gray-900 dark:text-white">${rec.title}</h5>
-                                                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">${rec.description}</p>
-                                                    <p class="text-xs text-gray-500 dark:text-gray-500 mt-2">${rec.rationale}</p>
+                                                    <p class="text-sm font-medium text-gray-900 dark:text-white mb-1">${rec.title}</p>
+                                                    <p class="text-xs text-gray-600 dark:text-gray-400">${rec.description}</p>
                                                 </div>
-                                                <span class="text-xs px-2 py-1 ${getPriorityBadgeColor(rec.priority)} rounded-full">
+                                                <span class="text-xs px-2 py-1 ${getPriorityBadgeColor(rec.priority)} rounded">
                                                     ${rec.priority.toUpperCase()}
                                                 </span>
                                             </div>
@@ -1406,21 +1763,15 @@
                             </div>
                         ` : ''}
 
-                        <!-- Action Buttons -->
-                        <div class="flex space-x-3">
+                        <!-- Actions -->
+                        <div class="flex items-center justify-center space-x-4 pt-4 border-t border-gray-200 dark:border-gray-600">
                             <button onclick="exportScenarioReport()" 
-                                    class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
-                                </svg>
-                                <span>Export Report</span>
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Export Report
                             </button>
                             <button onclick="runSensitivityAnalysis()" 
-                                    class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
-                                </svg>
-                                <span>Sensitivity Analysis</span>
+                                    class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Sensitivity Analysis
                             </button>
                         </div>
                     </div>
